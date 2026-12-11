@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;background:#080b18;color:#eef2ff;
+ font-family:Arial,sans-serif;display:flex;justify-content:center;
+ padding:20px;
+}
+.app{
+ width:100%;max-width:480px;min-height:90vh;
+ background:linear-gradient(145deg,#11182b,#0b1020);
+ border:1px solid #28365b;border-radius:25px;
+ box-shadow:0 0 35px #5145cd33;padding:22px;
+ display:flex;flex-direction:column;
+}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;letter-spacing:3px}
+.status{color:#55e6c1;font-size:12px}
+.orb-area{text-align:center;padding:40px 0 25px}
+.orb{
+ width:135px;height:135px;border-radius:50%;margin:auto;
+ background:radial-gradient(circle at 35% 30%,#b9c7ff,#7162ff 35%,#281c76 70%);
+ box-shadow:0 0 25px #7367ff,0 0 65px #493cff88;
+ animation:pulse 3s infinite;
+}
+@keyframes pulse{
+ 50%{transform:scale(1.07);box-shadow:0 0 45px #7367ff,0 0 90px #493cff99}
+}
+h2{font-size:21px;margin:22px 0 8px}
+.sub{color:#8d9bbd;font-size:13px}
+.chat{
+ flex:1;min-height:180px;max-height:300px;overflow-y:auto;
+ padding:15px 0;
+}
+.message{
+ padding:12px 15px;border-radius:15px;margin:10px 0;
+ font-size:14px;line-height:1.5;max-width:90%;
+}
+.bot{background:#182440;border:1px solid #293b65}
+.user{background:#4235a5;margin-left:auto}
+.controls{display:flex;gap:9px;margin-top:12px}
+input{
+ flex:1;min-width:0;background:#101a30;border:1px solid #34446b;
+ border-radius:13px;padding:14px;color:white;outline:none;
+}
+button{
+ border:0;border-radius:13px;padding:13px 16px;
+ color:white;background:linear-gradient(120deg,#5545db,#873fe5);
+ font-weight:bold;cursor:pointer;
+}
+.voice{width:100%;margin-top:12px;background:#172440;border:1px solid #394b75}
+footer{text-align:center;color:#63708e;font-size:11px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="app">
+ <header>
+  <div class="logo">JARVIS<span style="color:#887aff">.</span></div>
+  <div class="status">● SYSTEM ONLINE</div>
+ </header>
+
+ <div class="orb-area">
+  <div class="orb"></div>
+  <h2>How can I help you?</h2>
+  <div class="sub">Your personal AI assistant</div>
+ </div>
+
+ <div class="chat" id="chat">
+  <div class="message bot">Hello! I am JARVIS. Your assistant interface is ready. What shall we do today?</div>
+ </div>
+
+ <div class="controls">
+  <input id="message" placeholder="Ask JARVIS anything...">
+  <button onclick="sendMessage()">SEND</button>
+ </div>
+ <button class="voice" onclick="speak()">🎙 VOICE INPUT</button>
+ <footer>JARVIS AI • PERSONAL ASSISTANT</footer>
+</div>
+
+<script>
+function sendMessage(){
+ const input=document.getElementById("message");
+ const chat=document.getElementById("chat");
+ const value=input.value.trim();
+ if(!value)return;
+ const user=document.createElement("div");
+ user.className="message user";
+ user.textContent=value;
+ chat.appendChild(user);
+ const reply=document.createElement("div");
+ reply.className="message bot";
+ reply.textContent="Message received. AI connection is not configured yet.";
+ chat.appendChild(reply);
+ input.value="";
+ chat.scrollTop=chat.scrollHeight;
+}
+function speak(){
+ if(!("webkitSpeechRecognition" in window)){
+  alert("Voice input is not supported in this browser.");
+  return;
+ }
+ const recognition=new webkitSpeechRecognition();
+ recognition.lang="en-IN";
+ recognition.onresult=(event)=>{
+  document.getElementById("message").value=event.results[0][0].transcript;
+ };
+ recognition.start();
+}
+</script>
+</body>
+</html>
