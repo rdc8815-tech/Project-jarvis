@@ -29,7 +29,10 @@ module.exports = async (req, res) => {
     const data = await response.json();
 
     if (!response.ok) {
-      return res.status(502).json({ error: "AI service error" });
+      return res.status(502).json({
+  error: "AI service error",
+  details: data
+});
     }
 
     return res.status(200).json({
